@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Negocio Bajo Control — Costos para Pastelería y Repostería</title>
+
+  <!-- Web App / PWA: Nombre, color de marca e ícono para pantalla de inicio -->
+  <meta name="application-name" content="Negocio Bajo Control" />
+  <meta name="apple-mobile-web-app-title" content="Negocio Bajo Control" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#e91e63" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23e91e63'/%3E%3Cpath d='M25 60h50v18a6 6 0 0 1-6 6H31a6 6 0 0 1-6-6V60z' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M25 60c5 0 6-6 12-6s7 6 13 6 7-6 13-6 7 6 12 6' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M33 54V42a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v12' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M50 26v10' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='21' r='4' fill='white'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23e91e63'/%3E%3Cpath d='M25 60h50v18a6 6 0 0 1-6 6H31a6 6 0 0 1-6-6V60z' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M25 60c5 0 6-6 12-6s7 6 13 6 7-6 13-6 7 6 12 6' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M33 54V42a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v12' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M50 26v10' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='21' r='4' fill='white'/%3E%3C/svg%3E"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#faf8f3',
+            ink: '#1f1d1a',
+            brand: {
+              DEFAULT: '#e91e63',
+              dark: '#dd1d5e',
+              soft: '#fce4ec',
+            },
+            success: {
+              DEFAULT: '#1ab754',
+              soft: '#e8f8ee',
+            },
+          },
+          boxShadow: {
+            card: '0 4px 20px -2px rgba(31, 29, 26, 0.06)',
+            soft: '0 2px 10px -1px rgba(31, 29, 26, 0.04)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #faf8f3;
+      color: #1f1d1a;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Range Slider */
+    input[type='range'].margin-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #e5e2dc;
+      outline: none;
+    }
+    input[type='range'].margin-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e91e63;
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(233, 30, 99, 0.45);
+      transition: transform 0.15s ease;
+    }
+    input[type='range'].margin-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+    input[type='range'].margin-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e91e63;
+      cursor: pointer;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(233, 30, 99, 0.45);
+    }
+
+    /* Smooth Toast Animation */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+
+    /* Hide number input spinners for cleaner UI */
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type='number'] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header / Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-brand flex items-center justify-center text-white shadow-sm shrink-0">
+          <!-- Cake Icon SVG -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15c1.5 0 2-1.5 3.5-1.5S9 15 10.5 15s2-1.5 3.5-1.5 2 1.5 3.5 1.5 2-1.5 3.5-1.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13.5V10a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v4" />
+            <circle cx="12" cy="3" r="1" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-ink">
+            Negocio <span class="text-brand">Bajo Control</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs text-stone-500 font-medium hidden sm:block">
+            Calculadora inteligente de costos para repostería
+          </p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button
+          id="btnOpenSaved"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-ink bg-cream hover:bg-stone-200/70 border border-stone-200 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+          </svg>
+          <span>Mis Recetas</span>
+          <span id="savedCountBadge" class="ml-0.5 px-1.5 py-0.5 text-[11px] rounded-full bg-brand text-white font-bold">1</span>
+        </button>
+
+        <button
+          id="btnNewRecipe"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-ink hover:bg-stone-100 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          Nueva
+        </button>
+
+        <button
+          id="btnSaveRecipe"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand hover:bg-brand-dark shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+          </svg>
+          <span>Guardar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <!-- Hero Strip (Subtle, welcoming) -->
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+      <div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand bg-brand-soft px-2.5 py-1 rounded-full mb-2">
+          ✨ Sin Excel ni contabilidad complicada
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
+          Calcula cuánto te cuesta y cuánto cobrar
+        </h2>
+      </div>
+      <div class="flex items-center gap-2 sm:hidden">
+        <button
+          id="btnNewRecipeMobile"
+          type="button"
+          class="text-xs font-semibold text-stone-600 underline cursor-pointer"
+        >
+          + Crear receta en blanco
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- LEFT COLUMN: Inputs (7 cols on lg) -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- 1. Datos Generales -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/70">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-7 h-7 rounded-lg bg-brand-soft text-brand flex items-center justify-center text-sm font-extrabold">1</span>
+            <h3 class="text-base sm:text-lg font-bold text-ink">Datos de tu receta</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+            <div class="sm:col-span-6">
+              <label for="recipeName" class="block text-xs font-semibold text-stone-600 mb-1.5">Nombre del producto</label>
+              <input
+                id="recipeName"
+                type="text"
+                placeholder="Ej. Pastel de Chocolate"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+              />
+            </div>
+
+            <div class="sm:col-span-3">
+              <label for="recipeCategory" class="block text-xs font-semibold text-stone-600 mb-1.5">Categoría</label>
+              <select
+                id="recipeCategory"
+                class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm font-medium text-ink bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+              >
+                <option value="Pastel">Pastel</option>
+                <option value="Postre">Postre</option>
+                <option value="Galleta">Galleta</option>
+                <option value="Cupcakes">Cupcakes</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-3">
+              <label for="recipePortions" class="block text-xs font-semibold text-stone-600 mb-1.5">Porciones</label>
+              <input
+                id="recipePortions"
+                type="number"
+                min="1"
+                step="1"
+                value="12"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+              />
+            </div>
+
+            <div class="sm:col-span-6">
+              <label for="recipeCurrency" class="block text-xs font-semibold text-stone-600 mb-1.5">Moneda</label>
+              <select
+                id="recipeCurrency"
+                class="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm font-medium text-ink bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+              >
+                <option value="$">$ (Peso / Dólar)</option>
+                <option value="MXN $">MXN $ (Peso Mexicano)</option>
+                <option value="US$">US$ (Dólar Americano)</option>
+                <option value="COP $">COP $ (Peso Colombiano)</option>
+                <option value="ARS $">ARS $ (Peso Argentino)</option>
+                <option value="CLP $">CLP $ (Peso Chileno)</option>
+                <option value="S/">S/ (Sol Peruano)</option>
+                <option value="€">€ (Euro)</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-6 flex items-end">
+              <div class="w-full flex flex-col sm:flex-row sm:items-center gap-2 bg-cream px-3 py-2 rounded-xl border border-stone-200/70">
+                <p class="text-xs text-stone-500 leading-relaxed flex-1">
+                  💡 Da clic en <strong class="text-ink">Escalar receta</strong> para ajustar a más porciones y actualizar tus costos y precio sugerido (actual: <strong id="portionsHelper" class="text-ink">12</strong>).
+                </p>
+                <button
+                  id="btnOpenScaler"
+                  type="button"
+                  class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-gradient-to-r from-brand to-[#c2185b] hover:opacity-95 shadow-xs transition cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                  </svg>
+                  Escalar receta
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Ingredientes -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/70">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-brand-soft text-brand flex items-center justify-center text-sm font-extrabold">2</span>
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-ink">Ingredientes</h3>
+                <p class="text-xs text-stone-500">Calculamos el costo exacto según lo que usas de cada empaque</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-stone-400">Subtotal</span>
+              <span id="subtotalIngredients" class="text-base font-extrabold text-brand">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Header labels for desktop -->
+          <div class="hidden sm:grid sm:grid-cols-12 gap-2 px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-stone-400">
+            <div class="col-span-4">Ingrediente <span class="normal-case font-medium text-stone-400">(g o pzas)</span></div>
+            <div class="col-span-2">Empaque (cant.)</div>
+            <div class="col-span-2">Costo empaque <span data-currency-label class="normal-case font-medium text-stone-500">(MXN $)</span></div>
+            <div class="col-span-2">Usado en receta <span class="normal-case font-medium text-stone-400">(g o pzas)</span></div>
+            <div class="col-span-2 text-right">Costo real</div>
+          </div>
+
+          <div id="ingredientsList" class="space-y-2.5"></div>
+
+          <button
+            id="btnAddIngredient"
+            type="button"
+            class="mt-4 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-brand bg-brand-soft hover:bg-pink-100 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            Agregar ingrediente
+          </button>
+        </section>
+
+        <!-- 3. Empaque y Presentación -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/70">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-brand-soft text-brand flex items-center justify-center text-sm font-extrabold">3</span>
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-ink">
+                  Empaque y presentación <span data-currency-label class="text-xs sm:text-sm font-semibold text-stone-500">(MXN $)</span>
+                </h3>
+                <p class="text-xs text-stone-500">Cajas, bases, listones, etiquetas, bolsitas, blondas...</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-stone-400">Subtotal</span>
+              <span id="subtotalPackaging" class="text-base font-extrabold text-amber-600">$0.00</span>
+            </div>
+          </div>
+
+          <div id="packagingList" class="space-y-2.5"></div>
+
+          <button
+            id="btnAddPackaging"
+            type="button"
+            class="mt-4 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-ink bg-cream hover:bg-stone-200/70 border border-stone-200 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            Agregar empaque
+          </button>
+        </section>
+
+        <!-- 4. Mano de obra y Otros Gastos -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/70">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-brand-soft text-brand flex items-center justify-center text-sm font-extrabold">4</span>
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-ink">Tu tiempo y otros gastos</h3>
+                <p class="text-xs text-stone-500">¡Tu trabajo vale! Incluye preparación, horneado y decoración</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+            <div>
+              <label for="laborHours" class="block text-xs font-semibold text-stone-600 mb-1.5">Horas trabajadas</label>
+              <input
+                id="laborHours"
+                type="number"
+                min="0"
+                step="0.5"
+                value="2"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+              />
+            </div>
+            <div>
+              <label for="laborMinutes" class="block text-xs font-semibold text-stone-600 mb-1.5">Minutos extra</label>
+              <input
+                id="laborMinutes"
+                type="number"
+                min="0"
+                max="59"
+                step="5"
+                value="30"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+              />
+            </div>
+            <div>
+              <label for="laborRate" class="block text-xs font-semibold text-stone-600 mb-1.5">
+                Valor por hora <span data-currency-label class="font-medium text-stone-500">(MXN $)</span>
+              </label>
+              <input
+                id="laborRate"
+                type="number"
+                min="0"
+                step="0.5"
+                value="100"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+              />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-blue-50/70 border border-blue-100 rounded-xl px-4 py-2.5 mb-5">
+            <span class="text-xs font-semibold text-blue-900">Costo de tu tiempo (mano de obra)</span>
+            <span id="subtotalLabor" class="text-sm font-extrabold text-blue-700">$0.00</span>
+          </div>
+
+          <div class="border-t border-stone-200/80 pt-4">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+              <div class="sm:col-span-7">
+                <label for="otherExpenses" class="block text-xs font-semibold text-stone-600 mb-1">
+                  Otros gastos opcionales (gas, luz, agua, desgaste)
+                </label>
+                <p class="text-[11px] text-stone-400">Puedes poner un monto fijo estimado por receta.</p>
+              </div>
+              <div class="sm:col-span-5">
+                <input
+                  id="otherExpenses"
+                  type="number"
+                  min="0"
+                  step="0.5"
+                  value="35"
+                  placeholder="0.00"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-medium text-ink text-right focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Summary, Simulator, Discount & WhatsApp Quote (5 cols on lg) -->
+      <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-22">
+        <!-- Resumen de Costo Real + Distribución -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/70">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-stone-400">Resumen de Costo Real</h3>
+            <span class="text-xs font-semibold text-stone-500 bg-cream px-2.5 py-1 rounded-full border border-stone-200/70">Base exacta</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <div class="bg-cream rounded-2xl p-3.5 border border-stone-200/70">
+              <span class="block text-[11px] font-semibold text-stone-500 mb-1">Costo total receta</span>
+              <span id="displayTotalCost" class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">$0.00</span>
+            </div>
+            <div class="bg-cream rounded-2xl p-3.5 border border-stone-200/70">
+              <span class="block text-[11px] font-semibold text-stone-500 mb-1">Costo por porción</span>
+              <span id="displayCostPerPortion" class="text-xl sm:text-2xl font-extrabold text-brand tracking-tight">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Visual Vertical Bars -->
+          <div class="mb-2">
+            <div class="flex justify-between text-xs font-semibold text-stone-500 mb-3">
+              <span>Distribución de tu costo</span>
+              <span>100%</span>
+            </div>
+            <div class="grid grid-cols-4 gap-3 items-end h-36 bg-cream/60 rounded-2xl p-3 border border-stone-200/70">
+              <!-- Ingredientes -->
+              <div class="flex flex-col items-center justify-end h-full">
+                <div class="w-full h-full flex items-end justify-center">
+                  <div
+                    id="barIngredients"
+                    class="w-full max-w-[54px] bg-brand rounded-t-xl transition-all duration-300 flex items-start justify-center pt-1.5 min-h-[26px] shadow-xs"
+                    style="height: 0%"
+                  >
+                    <span id="legendIngredients" class="text-[11px] font-extrabold text-white leading-none">0%</span>
+                  </div>
+                </div>
+                <span class="mt-2 text-[11px] font-semibold text-stone-600 text-center truncate w-full">Ingredientes</span>
+              </div>
+
+              <!-- Empaque -->
+              <div class="flex flex-col items-center justify-end h-full">
+                <div class="w-full h-full flex items-end justify-center">
+                  <div
+                    id="barPackaging"
+                    class="w-full max-w-[54px] bg-amber-500 rounded-t-xl transition-all duration-300 flex items-start justify-center pt-1.5 min-h-[26px] shadow-xs"
+                    style="height: 0%"
+                  >
+                    <span id="legendPackaging" class="text-[11px] font-extrabold text-white leading-none">0%</span>
+                  </div>
+                </div>
+                <span class="mt-2 text-[11px] font-semibold text-stone-600 text-center truncate w-full">Empaque</span>
+              </div>
+
+              <!-- Tu tiempo -->
+              <div class="flex flex-col items-center justify-end h-full">
+                <div class="w-full h-full flex items-end justify-center">
+                  <div
+                    id="barLabor"
+                    class="w-full max-w-[54px] bg-blue-500 rounded-t-xl transition-all duration-300 flex items-start justify-center pt-1.5 min-h-[26px] shadow-xs"
+                    style="height: 0%"
+                  >
+                    <span id="legendLabor" class="text-[11px] font-extrabold text-white leading-none">0%</span>
+                  </div>
+                </div>
+                <span class="mt-2 text-[11px] font-semibold text-stone-600 text-center truncate w-full">Tu tiempo</span>
+              </div>
+
+              <!-- Otros gastos -->
+              <div class="flex flex-col items-center justify-end h-full">
+                <div class="w-full h-full flex items-end justify-center">
+                  <div
+                    id="barOther"
+                    class="w-full max-w-[54px] bg-stone-500 rounded-t-xl transition-all duration-300 flex items-start justify-center pt-1.5 min-h-[26px] shadow-xs"
+                    style="height: 0%"
+                  >
+                    <span id="legendOther" class="text-[11px] font-extrabold text-white leading-none">0%</span>
+                  </div>
+                </div>
+                <span class="mt-2 text-[11px] font-semibold text-stone-600 text-center truncate w-full">Otros</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Simulador de Ganancia & Precio Sugerido -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/70">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-stone-400">Simulador de Ganancia</h3>
+            <span id="marginBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-brand-soft text-brand">+60% margen</span>
+          </div>
+
+          <!-- Slider -->
+          <div class="mb-4">
+            <input
+              id="marginSlider"
+              type="range"
+              min="10"
+              max="200"
+              step="5"
+              value="60"
+              class="margin-slider w-full cursor-pointer"
+            />
+            <div class="flex justify-between text-[10px] font-semibold text-stone-400 mt-1.5">
+              <span>10%</span>
+              <span>50%</span>
+              <span>100%</span>
+              <span>150%</span>
+              <span>200%</span>
+            </div>
+          </div>
+
+          <!-- Quick Presets -->
+          <div class="grid grid-cols-4 gap-2 mb-5">
+            <button type="button" data-margin="40" class="margin-preset py-1.5 rounded-xl text-xs font-bold border border-stone-200 bg-white text-stone-600 hover:border-brand/50 transition cursor-pointer">40%</button>
+            <button type="button" data-margin="60" class="margin-preset py-1.5 rounded-xl text-xs font-bold border border-stone-200 bg-white text-stone-600 hover:border-brand/50 transition cursor-pointer">60%</button>
+            <button type="button" data-margin="80" class="margin-preset py-1.5 rounded-xl text-xs font-bold border border-stone-200 bg-white text-stone-600 hover:border-brand/50 transition cursor-pointer">80%</button>
+            <button type="button" data-margin="100" class="margin-preset py-1.5 rounded-xl text-xs font-bold border border-stone-200 bg-white text-stone-600 hover:border-brand/50 transition cursor-pointer">100%</button>
+          </div>
+
+          <!-- Precio Sugerido Card (Original Design + Larger Profit Label) -->
+          <div class="bg-gradient-to-br from-brand to-[#c2185b] rounded-2xl p-4 sm:p-5 text-white shadow-sm mb-4">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <span class="block text-xs font-semibold text-white/80 mb-0.5">Precio sugerido total</span>
+                <span id="displaySuggestedPrice" class="text-2xl sm:text-3xl font-extrabold tracking-tight">$0.00</span>
+              </div>
+              <div class="text-right bg-white/15 backdrop-blur-xs rounded-xl px-3 py-1.5">
+                <span class="block text-[10px] font-semibold text-white/80">Por porción</span>
+                <span id="displaySuggestedPortion" class="text-sm sm:text-base font-extrabold">$0.00</span>
+              </div>
+            </div>
+
+            <div class="border-t border-white/20 pt-3 flex items-center justify-between gap-2">
+              <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-1.5">
+                <span class="text-sm sm:text-base font-extrabold text-white">Tu ganancia neta libre:</span>
+                <span id="profitPercentNote" class="text-xs font-semibold text-white/85">(60% sobre tu costo total)</span>
+              </div>
+              <div class="text-right shrink-0">
+                <span id="displayProfitTotal" class="block text-base sm:text-lg font-extrabold text-[#a7f3d0]">$0.00</span>
+                <span class="block text-[10px] text-white/80"><span id="displayProfitPortion">$0.00</span> / porción</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Current Price Comparator -->
+          <div class="border-t border-stone-200/80 pt-4 mb-4">
+            <label for="currentPriceInput" class="block text-xs font-semibold text-stone-600 mb-1.5">
+              ¿Cuánto cobras actualmente? <span data-currency-label class="font-medium text-stone-500">(MXN $)</span>
+            </label>
+            <input
+              id="currentPriceInput"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="Ej. 800"
+              class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+            />
+            <div id="comparatorFeedback" class="hidden mt-2 text-xs font-semibold rounded-lg px-2.5 py-2"></div>
+          </div>
+
+          <!-- Discount Simulator Section -->
+          <div class="border-t border-stone-200/80 pt-4">
+            <div class="flex items-center justify-between mb-2">
+              <label for="discountInput" class="text-xs font-bold text-ink">
+                🏷️ Simular descuento (%)
+              </label>
+              <span id="discountBadge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-700">-15% desc.</span>
+            </div>
+
+            <div class="flex items-center gap-2 mb-2.5">
+              <input
+                id="discountInput"
+                type="number"
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+                placeholder="0"
+                class="w-20 px-3 py-1.5 rounded-xl border border-stone-300 text-sm font-bold text-center text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+              />
+              <div class="grid grid-cols-5 gap-1.5 flex-1">
+                <button type="button" data-discount="0" class="discount-preset py-1.5 rounded-lg text-[11px] font-bold border border-stone-200 bg-white text-stone-600 transition cursor-pointer">0%</button>
+                <button type="button" data-discount="5" class="discount-preset py-1.5 rounded-lg text-[11px] font-bold border border-stone-200 bg-white text-stone-600 transition cursor-pointer">5%</button>
+                <button type="button" data-discount="10" class="discount-preset py-1.5 rounded-lg text-[11px] font-bold border border-stone-200 bg-white text-stone-600 transition cursor-pointer">10%</button>
+                <button type="button" data-discount="15" class="discount-preset py-1.5 rounded-lg text-[11px] font-bold border border-stone-200 bg-white text-stone-600 transition cursor-pointer">15%</button>
+                <button type="button" data-discount="20" class="discount-preset py-1.5 rounded-lg text-[11px] font-bold border border-stone-200 bg-white text-stone-600 transition cursor-pointer">20%</button>
+              </div>
+            </div>
+
+            <!-- Comparison Panel -->
+            <div id="discountComparison" class="hidden space-y-2.5 mt-3">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="bg-cream rounded-xl p-2.5 border border-stone-200/70">
+                  <span class="block text-[10px] font-bold uppercase text-stone-400 mb-1">Sin descuento</span>
+                  <span id="discOrigPrice" class="block text-sm font-extrabold text-ink">$0.00</span>
+                  <div class="mt-1 flex items-center justify-between text-[11px]">
+                    <span class="text-stone-500">Margen:</span>
+                    <span id="discOrigMargin" class="font-bold text-ink">0%</span>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="text-stone-500">Ganancia:</span>
+                    <span id="discOrigProfit" class="font-bold text-success">$0.00</span>
+                  </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-2.5 border-2 border-brand/30">
+                  <span class="block text-[10px] font-bold uppercase text-brand mb-1">Con descuento</span>
+                  <span id="discNewPrice" class="block text-sm font-extrabold text-ink">$0.00</span>
+                  <div class="mt-1 flex items-center justify-between text-[11px]">
+                    <span class="text-stone-500">Margen:</span>
+                    <span id="discNewMargin" class="font-bold text-success">0%</span>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="text-stone-500">Ganancia:</span>
+                    <span id="discNewProfit" class="font-bold text-success">$0.00</span>
+                  </div>
+                </div>
+              </div>
+              <div id="discountAlert" class="text-[11px] font-semibold rounded-lg px-2.5 py-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WhatsApp Quote Generator -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/70">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-lg">💬</span>
+            <div>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-stone-400">Cotización para WhatsApp</h3>
+              <p class="text-[11px] text-stone-500">Lista para enviar a tu cliente en un clic</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+            <div>
+              <label for="quoteClient" class="block text-xs font-semibold text-stone-600 mb-1">Nombre del cliente</label>
+              <input
+                id="quoteClient"
+                type="text"
+                placeholder="Ej. Ana López"
+                class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-brand transition"
+              />
+            </div>
+            <div>
+              <label for="quoteBusiness" class="block text-xs font-semibold text-stone-600 mb-1">Tu negocio (opcional)</label>
+              <input
+                id="quoteBusiness"
+                type="text"
+                placeholder="Ej. Dulce Encanto"
+                class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-brand transition"
+              />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="quoteNotes" class="block text-xs font-semibold text-stone-600 mb-1">Nota adicional (opcional)</label>
+            <input
+              id="quoteNotes"
+              type="text"
+              placeholder="Ej. Apartado con el 50% de anticipo"
+              class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-brand transition"
+            />
+          </div>
+
+          <div class="bg-[#e8f8ee] border border-green-200/80 rounded-xl p-3.5 mb-4">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-success mb-1.5">Vista previa del mensaje</span>
+            <pre id="quotePreview" class="whitespace-pre-wrap font-sans text-xs text-ink leading-relaxed"></pre>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              id="btnCopyQuote"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-ink bg-cream hover:bg-stone-200/70 border border-stone-200 transition cursor-pointer"
+            >
+              Copiar texto
+            </button>
+            <a
+              id="btnSendWhatsApp"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-success hover:bg-green-600 shadow-sm transition cursor-pointer"
+            >
+              Enviar WhatsApp
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer: Contacto Plan PRO por WhatsApp -->
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-10 pt-2">
+    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/80 shadow-soft flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div class="flex-1">
+        <p class="text-sm sm:text-base font-extrabold text-ink mb-1">
+          Lleva tu repostería al siguiente nivel con la versión <span class="text-brand">PRO</span>
+        </p>
+        <p class="text-xs text-stone-500 mb-3">
+          Todo lo que necesitas para ahorrar horas cada semana y cobrar como una profesional:
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs text-stone-600">
+          <li class="flex items-start gap-2">
+            <span class="text-success font-extrabold shrink-0">✓</span>
+            <span><strong class="text-ink">Actualiza precios en un clic:</strong> Si sube el huevo o la mantequilla, cámbialo una sola vez y todas tus recetas se recalculan solas.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-success font-extrabold shrink-0">✓</span>
+            <span><strong class="text-ink">Guarda tus bases y rellenos para reutilizarlos:</strong> Arma una vez tu betún o pan base y agrégalo en un clic a cualquier pastel, sin volver a calcularlo.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-success font-extrabold shrink-0">✓</span>
+            <span><strong class="text-ink">Arma tu lista del súper automática:</strong> Selecciona tus pedidos de la semana y la app te suma exactamente cuánto debes comprar de todo.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-success font-extrabold shrink-0">✓</span>
+            <span><strong class="text-ink">Cotizaciones en PDF con tu logo:</strong> Envía presupuestos formales y bonitos listos para eventos, bodas o clientes exigentes.</span>
+          </li>
+          <li class="flex items-start gap-2 sm:col-span-2">
+            <span class="text-success font-extrabold shrink-0">✓</span>
+            <span><strong class="text-ink">Control de pedidos y respaldo en la nube:</strong> Lleva en orden tus entregas y anticipos, y accede a tus recetas desde cualquier celular o computadora sin perderlas.</span>
+          </li>
+        </ul>
+      </div>
+      <a
+        href="https://wa.me/523339526069?text=Hola%2C%20prob%C3%A9%20Negocio%20Bajo%20Control%20y%20me%20interesa%20la%20versi%C3%B3n%20PRO.%20%C2%BFMe%20puedes%20enviar%20m%C3%A1s%20informaci%C3%B3n%3F"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-success hover:bg-green-600 shadow-sm transition cursor-pointer"
+      >
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.31-5.07-4.51-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.68.52.25.6.84 2.05.91 2.2.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+        </svg>
+        <span>Quiero la versión PRO</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Saved Recipes Modal -->
+  <div id="savedModal" class="fixed inset-0 z-50 hidden">
+    <div id="modalBackdrop" class="absolute inset-0 bg-ink/40 backdrop-blur-xs"></div>
+    <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl border border-stone-200 overflow-hidden max-h-[85vh] flex flex-col">
+        <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-ink">Mis Recetas Guardadas</h3>
+            <p class="text-xs text-stone-500">Se guardan automáticamente en este dispositivo</p>
+          </div>
+          <button id="btnCloseModal" type="button" class="p-2 rounded-lg text-stone-400 hover:text-ink hover:bg-stone-100 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="savedRecipesList" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recipe Scaler Modal -->
+  <div id="scalerModal" class="fixed inset-0 z-50 hidden">
+    <div id="scalerBackdrop" class="absolute inset-0 bg-ink/40 backdrop-blur-xs"></div>
+    <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-stone-200 overflow-hidden">
+        <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between bg-cream/60">
+          <div>
+            <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-brand bg-brand-soft px-2 py-0.5 rounded-full mb-1">
+              ⭐ Función PRO
+            </span>
+            <h3 class="text-base font-extrabold text-ink">Escalador Automático de Receta</h3>
+          </div>
+          <button id="btnCloseScaler" type="button" class="p-2 rounded-lg text-stone-400 hover:text-ink hover:bg-stone-100 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Actualmente tu receta rinde <strong id="scalerCurrentPortions" class="text-ink">12</strong> porciones. Indica para cuántas personas necesitas hacerla y recalcularemos todos los ingredientes automáticamente.
+          </p>
+
+          <div>
+            <label for="scalerTargetInput" class="block text-xs font-semibold text-stone-600 mb-1.5">¿Para cuántas porciones la quieres?</label>
+            <input
+              id="scalerTargetInput"
+              type="number"
+              min="1"
+              step="1"
+              value="30"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-base font-extrabold text-ink text-center focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+            />
+          </div>
+
+          <div class="grid grid-cols-5 gap-1.5">
+            <button type="button" data-scale-target="15" class="scale-preset py-1.5 rounded-lg text-xs font-bold border border-stone-200 bg-white text-stone-600 hover:border-brand/50 transition cursor-pointer">15</button>
+            <button type="button" data-scale-target="20" class="scale-preset py-1.5 rounded-lg text-xs font-bold border border-stone-200 bg-white text-stone-600 hover:border-brand/50 transition cursor-pointer">20</button>
+            <button type="button" data-scale-target="24" class="scale-preset py-1.5 rounded-lg text-xs font-bold border border-stone-200 bg-white text-stone-600 hover:border-brand/50 transition cursor-pointer">24</button>
+            <button type="button" data-scale-target="30" class="scale-preset py-1.5 rounded-lg text-xs font-bold border border-stone-200 bg-white text-stone-600 hover:border-brand/50 transition cursor-pointer">30</button>
+            <button type="button" data-scale-target="50" class="scale-preset py-1.5 rounded-lg text-xs font-bold border border-stone-200 bg-white text-stone-600 hover:border-brand/50 transition cursor-pointer">50</button>
+          </div>
+
+          <div class="bg-brand-soft/60 border border-brand/20 rounded-xl p-3 flex items-center justify-between text-xs">
+            <span class="font-semibold text-ink">Factor de escala:</span>
+            <span id="scalerFactorBadge" class="font-extrabold text-brand text-sm">×2.50</span>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button
+              id="btnCancelScaler"
+              type="button"
+              class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-600 bg-cream hover:bg-stone-200/70 border border-stone-200 transition cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              id="btnApplyScaler"
+              type="button"
+              class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand hover:bg-brand-dark shadow-sm transition cursor-pointer"
+            >
+              Aplicar escala
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden pointer-events-none">
+    <div class="toast-enter bg-ink text-white px-4 py-2.5 rounded-full shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2">
+      <span id="toastIcon" class="text-[#4ade80]">✓</span>
+      <span id="toastMessage">Acción completada</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'negocio_bajo_control_recipes_v1';
+
+      // Default example recipe so the user sees immediate value
+      const DEFAULT_RECIPE = {
+        id: 'ejemplo-pastel-chocolate',
+        name: 'Pastel de Chocolate Clásico',
+        category: 'Pastel',
+        portions: 12,
+        currency: 'MXN $',
+        ingredients: [
+          { id: 'ing-1', name: 'Harina de trigo', packQty: 1000, packCost: 28, usedQty: 300 },
+          { id: 'ing-2', name: 'Azúcar estándar', packQty: 1000, packCost: 32, usedQty: 350 },
+          { id: 'ing-3', name: 'Cocoa en polvo', packQty: 250, packCost: 95, usedQty: 90 },
+          { id: 'ing-4', name: 'Huevos (piezas)', packQty: 30, packCost: 90, usedQty: 4 },
+          { id: 'ing-5', name: 'Mantequilla sin sal', packQty: 90, packCost: 26, usedQty: 180 },
+          { id: 'ing-6', name: 'Chocolate semi-amargo (ganache)', packQty: 500, packCost: 160, usedQty: 250 },
+        ],
+        packaging: [
+          { id: 'pkg-1', name: 'Caja pastelera con ventana', cost: 28 },
+          { id: 'pkg-2', name: 'Base rígida dorada', cost: 18 },
+          { id: 'pkg-3', name: 'Listón y etiqueta', cost: 9 },
+        ],
+        laborHours: 2,
+        laborMinutes: 30,
+        laborRate: 100,
+        otherExpenses: 35,
+        marginPercent: 60,
+        currentPrice: 800,
+        discountPercent: 0,
+      };
+
+      // App State
+      let savedRecipes = [];
+      let currentRecipe = JSON.parse(JSON.stringify(DEFAULT_RECIPE));
+
+      // DOM Elements
+      const el = {
+        name: document.getElementById('recipeName'),
+        category: document.getElementById('recipeCategory'),
+        portions: document.getElementById('recipePortions'),
+        currency: document.getElementById('recipeCurrency'),
+        portionsHelper: document.getElementById('portionsHelper'),
+        ingredientsList: document.getElementById('ingredientsList'),
+        packagingList: document.getElementById('packagingList'),
+        laborHours: document.getElementById('laborHours'),
+        laborMinutes: document.getElementById('laborMinutes'),
+        laborRate: document.getElementById('laborRate'),
+        otherExpenses: document.getElementById('otherExpenses'),
+        subtotalIngredients: document.getElementById('subtotalIngredients'),
+        subtotalPackaging: document.getElementById('subtotalPackaging'),
+        subtotalLabor: document.getElementById('subtotalLabor'),
+        displayTotalCost: document.getElementById('displayTotalCost'),
+        displayCostPerPortion: document.getElementById('displayCostPerPortion'),
+        barIngredients: document.getElementById('barIngredients'),
+        barPackaging: document.getElementById('barPackaging'),
+        barLabor: document.getElementById('barLabor'),
+        barOther: document.getElementById('barOther'),
+        legendIngredients: document.getElementById('legendIngredients'),
+        legendPackaging: document.getElementById('legendPackaging'),
+        legendLabor: document.getElementById('legendLabor'),
+        legendOther: document.getElementById('legendOther'),
+        marginSlider: document.getElementById('marginSlider'),
+        marginBadge: document.getElementById('marginBadge'),
+        displaySuggestedPrice: document.getElementById('displaySuggestedPrice'),
+        displaySuggestedPortion: document.getElementById('displaySuggestedPortion'),
+        displayProfitTotal: document.getElementById('displayProfitTotal'),
+        displayProfitPortion: document.getElementById('displayProfitPortion'),
+        profitPercentNote: document.getElementById('profitPercentNote'),
+        currentPriceInput: document.getElementById('currentPriceInput'),
+        comparatorFeedback: document.getElementById('comparatorFeedback'),
+        discountInput: document.getElementById('discountInput'),
+        discountBadge: document.getElementById('discountBadge'),
+        discountComparison: document.getElementById('discountComparison'),
+        discOrigPrice: document.getElementById('discOrigPrice'),
+        discOrigMargin: document.getElementById('discOrigMargin'),
+        discOrigProfit: document.getElementById('discOrigProfit'),
+        discNewPrice: document.getElementById('discNewPrice'),
+        discNewMargin: document.getElementById('discNewMargin'),
+        discNewProfit: document.getElementById('discNewProfit'),
+        discountAlert: document.getElementById('discountAlert'),
+        quoteClient: document.getElementById('quoteClient'),
+        quoteBusiness: document.getElementById('quoteBusiness'),
+        quoteNotes: document.getElementById('quoteNotes'),
+        quotePreview: document.getElementById('quotePreview'),
+        btnCopyQuote: document.getElementById('btnCopyQuote'),
+        btnSendWhatsApp: document.getElementById('btnSendWhatsApp'),
+        btnAddIngredient: document.getElementById('btnAddIngredient'),
+        btnAddPackaging: document.getElementById('btnAddPackaging'),
+        btnSaveRecipe: document.getElementById('btnSaveRecipe'),
+        btnNewRecipe: document.getElementById('btnNewRecipe'),
+        btnNewRecipeMobile: document.getElementById('btnNewRecipeMobile'),
+        btnOpenSaved: document.getElementById('btnOpenSaved'),
+        btnCloseModal: document.getElementById('btnCloseModal'),
+        modalBackdrop: document.getElementById('modalBackdrop'),
+        savedModal: document.getElementById('savedModal'),
+        savedRecipesList: document.getElementById('savedRecipesList'),
+        savedCountBadge: document.getElementById('savedCountBadge'),
+        btnOpenScaler: document.getElementById('btnOpenScaler'),
+        scalerModal: document.getElementById('scalerModal'),
+        scalerBackdrop: document.getElementById('scalerBackdrop'),
+        btnCloseScaler: document.getElementById('btnCloseScaler'),
+        btnCancelScaler: document.getElementById('btnCancelScaler'),
+        btnApplyScaler: document.getElementById('btnApplyScaler'),
+        scalerCurrentPortions: document.getElementById('scalerCurrentPortions'),
+        scalerTargetInput: document.getElementById('scalerTargetInput'),
+        scalerFactorBadge: document.getElementById('scalerFactorBadge'),
+        toast: document.getElementById('toast'),
+        toastMessage: document.getElementById('toastMessage'),
+      };
+
+      // Helpers
+      function uid(prefix = 'id') {
+        return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+      }
+
+      function num(value) {
+        const parsed = parseFloat(value);
+        return isNaN(parsed) || parsed < 0 ? 0 : parsed;
+      }
+
+      function formatMoney(amount, currencySymbol = currentRecipe.currency) {
+        const formatted = amount.toLocaleString('es-MX', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+        return `${currencySymbol}${formatted}`;
+      }
+
+      let toastTimer;
+      function showToast(message) {
+        el.toastMessage.textContent = message;
+        el.toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.add('hidden');
+        }, 2600);
+      }
+
+      // Storage
+      function loadFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              savedRecipes = parsed;
+              return;
+            }
+          }
+        } catch (err) {
+          console.error('Error al cargar recetas:', err);
+        }
+        savedRecipes = [JSON.parse(JSON.stringify(DEFAULT_RECIPE))];
+        persistStorage();
+      }
+
+      function persistStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedRecipes));
+        } catch (err) {
+          console.error('Error al guardar en localStorage:', err);
+        }
+        el.savedCountBadge.textContent = savedRecipes.length;
+      }
+
+      // Sync all dynamic currency labels in parentheses across the UI
+      function updateCurrencyLabels() {
+        const label = `(${currentRecipe.currency})`;
+        document.querySelectorAll('[data-currency-label]').forEach((node) => {
+          node.textContent = label;
+        });
+      }
+
+      // Render Ingredients
+      function renderIngredients() {
+        el.ingredientsList.innerHTML = '';
+        currentRecipe.ingredients.forEach((ing) => {
+          const cost = ing.packQty > 0 ? (ing.packCost / ing.packQty) * ing.usedQty : 0;
+
+          const row = document.createElement('div');
+          row.className =
+            'grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-cream/80 p-2.5 sm:p-2 rounded-xl border border-stone-200/70';
+
+          row.innerHTML = `
+            <div class="sm:col-span-4">
+              <label class="sm:hidden block text-[10px] font-semibold uppercase text-stone-400 mb-0.5">Ingrediente <span class="normal-case">(g o pzas)</span></label>
+              <input
+                type="text"
+                data-field="name"
+                value="${escapeHtml(ing.name)}"
+                placeholder="Ej. Harina"
+                class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:border-brand"
+              />
+            </div>
+            <div class="grid grid-cols-3 gap-2 sm:contents">
+              <div class="sm:col-span-2">
+                <label class="sm:hidden block text-[10px] font-semibold uppercase text-stone-400 mb-0.5">Empaque</label>
+                <input
+                  type="number"
+                  min="0"
+                  step="any"
+                  data-field="packQty"
+                  value="${ing.packQty}"
+                  placeholder="1000"
+                  class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm focus:outline-none focus:border-brand"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="sm:hidden block text-[10px] font-semibold uppercase text-stone-400 mb-0.5">Costo emp. <span data-currency-label class="normal-case">(${escapeHtml(currentRecipe.currency)})</span></label>
+                <input
+                  type="number"
+                  min="0"
+                  step="any"
+                  data-field="packCost"
+                  value="${ing.packCost}"
+                  placeholder="0.00"
+                  class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm focus:outline-none focus:border-brand"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="sm:hidden block text-[10px] font-semibold uppercase text-stone-400 mb-0.5">Usado <span class="normal-case">(g o pzas)</span></label>
+                <input
+                  type="number"
+                  min="0"
+                  step="any"
+                  data-field="usedQty"
+                  value="${ing.usedQty}"
+                  placeholder="250"
+                  class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm focus:outline-none focus:border-brand"
+                />
+              </div>
+            </div>
+            <div class="sm:col-span-2 flex items-center justify-between sm:justify-end gap-2 pt-1 sm:pt-0">
+              <span data-role="row-cost" class="text-xs sm:text-sm font-bold text-ink">${formatMoney(cost)}</span>
+              <button
+                type="button"
+                data-action="remove"
+                title="Eliminar ingrediente"
+                class="p-1.5 rounded-lg text-stone-400 hover:text-red-500 hover:bg-red-50 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          `;
+
+          // Bind inputs
+          row.querySelectorAll('input').forEach((input) => {
+            input.addEventListener('input', (e) => {
+              const field = e.target.dataset.field;
+              ing[field] = field === 'name' ? e.target.value : num(e.target.value);
+              const updatedCost = ing.packQty > 0 ? (ing.packCost / ing.packQty) * ing.usedQty : 0;
+              row.querySelector('[data-role="row-cost"]').textContent = formatMoney(updatedCost);
+              calculateAll();
+            });
+          });
+
+          row.querySelector('[data-action="remove"]').addEventListener('click', () => {
+            currentRecipe.ingredients = currentRecipe.ingredients.filter((i) => i.id !== ing.id);
+            renderIngredients();
+            calculateAll();
+          });
+
+          el.ingredientsList.appendChild(row);
+        });
+      }
+
+      // Render Packaging
+      function renderPackaging() {
+        el.packagingList.innerHTML = '';
+        currentRecipe.packaging.forEach((pkg) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center gap-2 bg-cream/80 p-2 rounded-xl border border-stone-200/70';
+
+          row.innerHTML = `
+            <input
+              type="text"
+              data-field="name"
+              value="${escapeHtml(pkg.name)}"
+              placeholder="Ej. Caja, base, listón..."
+              class="flex-1 px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm font-medium focus:outline-none focus:border-brand"
+            />
+            <input
+              type="number"
+              min="0"
+              step="any"
+              data-field="cost"
+              value="${pkg.cost}"
+              placeholder="0.00"
+              class="w-24 sm:w-28 px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm text-right font-semibold focus:outline-none focus:border-brand"
+            />
+            <button
+              type="button"
+              data-action="remove"
+              title="Eliminar empaque"
+              class="p-1.5 rounded-lg text-stone-400 hover:text-red-500 hover:bg-red-50 transition cursor-pointer shrink-0"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          `;
+
+          row.querySelectorAll('input').forEach((input) => {
+            input.addEventListener('input', (e) => {
+              const field = e.target.dataset.field;
+              pkg[field] = field === 'name' ? e.target.value : num(e.target.value);
+              calculateAll();
+            });
+          });
+
+          row.querySelector('[data-action="remove"]').addEventListener('click', () => {
+            currentRecipe.packaging = currentRecipe.packaging.filter((p) => p.id !== pkg.id);
+            renderPackaging();
+            calculateAll();
+          });
+
+          el.packagingList.appendChild(row);
+        });
+      }
+
+      // Populate form from currentRecipe
+      function syncFormFromState() {
+        el.name.value = currentRecipe.name;
+        el.category.value = currentRecipe.category;
+        el.portions.value = currentRecipe.portions;
+        el.currency.value = currentRecipe.currency;
+        el.laborHours.value = currentRecipe.laborHours;
+        el.laborMinutes.value = currentRecipe.laborMinutes;
+        el.laborRate.value = currentRecipe.laborRate;
+        el.otherExpenses.value = currentRecipe.otherExpenses;
+        el.marginSlider.value = currentRecipe.marginPercent;
+        el.currentPriceInput.value = currentRecipe.currentPrice || '';
+        el.discountInput.value = currentRecipe.discountPercent || 0;
+
+        updateCurrencyLabels();
+        renderIngredients();
+        renderPackaging();
+        updatePresetButtons();
+        updateDiscountPresets();
+        calculateAll();
+      }
+
+      function updatePresetButtons() {
+        const current = Number(currentRecipe.marginPercent);
+        document.querySelectorAll('.margin-preset').forEach((btn) => {
+          const val = Number(btn.dataset.margin);
+          if (val === current) {
+            btn.classList.add('border-brand', 'bg-brand-soft', 'text-brand');
+            btn.classList.remove('border-stone-200', 'bg-white', 'text-stone-600');
+          } else {
+            btn.classList.remove('border-brand', 'bg-brand-soft', 'text-brand');
+            btn.classList.add('border-stone-200', 'bg-white', 'text-stone-600');
+          }
+        });
+      }
+
+      function updateDiscountPresets() {
+        const current = Number(currentRecipe.discountPercent || 0);
+        document.querySelectorAll('.discount-preset').forEach((btn) => {
+          const val = Number(btn.dataset.discount);
+          if (val === current) {
+            btn.classList.add('border-brand', 'bg-brand-soft', 'text-brand');
+            btn.classList.remove('border-stone-200', 'bg-white', 'text-stone-600');
+          } else {
+            btn.classList.remove('border-brand', 'bg-brand-soft', 'text-brand');
+            btn.classList.add('border-stone-200', 'bg-white', 'text-stone-600');
+          }
+        });
+      }
+
+      // Core calculation engine
+      function calculateAll() {
+        const portions = Math.max(1, num(currentRecipe.portions) || 1);
+        el.portionsHelper.textContent = portions;
+
+        // 1. Ingredients
+        const ingredientsTotal = currentRecipe.ingredients.reduce((sum, ing) => {
+          const cost = ing.packQty > 0 ? (ing.packCost / ing.packQty) * ing.usedQty : 0;
+          return sum + cost;
+        }, 0);
+
+        // 2. Packaging
+        const packagingTotal = currentRecipe.packaging.reduce((sum, pkg) => sum + num(pkg.cost), 0);
+
+        // 3. Labor
+        const totalHours = num(currentRecipe.laborHours) + num(currentRecipe.laborMinutes) / 60;
+        const laborTotal = totalHours * num(currentRecipe.laborRate);
+
+        // 4. Other
+        const otherTotal = num(currentRecipe.otherExpenses);
+
+        // Grand Totals
+        const totalCost = ingredientsTotal + packagingTotal + laborTotal + otherTotal;
+        const costPerPortion = totalCost / portions;
+
+        // Subtotals UI
+        el.subtotalIngredients.textContent = formatMoney(ingredientsTotal);
+        el.subtotalPackaging.textContent = formatMoney(packagingTotal);
+        el.subtotalLabor.textContent = formatMoney(laborTotal);
+
+        el.displayTotalCost.textContent = formatMoney(totalCost);
+        el.displayCostPerPortion.textContent = formatMoney(costPerPortion);
+
+        // Proportion Bar (Vertical)
+        const pIng = totalCost > 0 ? (ingredientsTotal / totalCost) * 100 : 0;
+        const pPkg = totalCost > 0 ? (packagingTotal / totalCost) * 100 : 0;
+        const pLab = totalCost > 0 ? (laborTotal / totalCost) * 100 : 0;
+        const pOth = totalCost > 0 ? (otherTotal / totalCost) * 100 : 0;
+
+        el.barIngredients.style.height = `${pIng.toFixed(1)}%`;
+        el.barPackaging.style.height = `${pPkg.toFixed(1)}%`;
+        el.barLabor.style.height = `${pLab.toFixed(1)}%`;
+        el.barOther.style.height = `${pOth.toFixed(1)}%`;
+
+        el.legendIngredients.textContent = `${Math.round(pIng)}%`;
+        el.legendPackaging.textContent = `${Math.round(pPkg)}%`;
+        el.legendLabor.textContent = `${Math.round(pLab)}%`;
+        el.legendOther.textContent = `${Math.round(pOth)}%`;
+
+        // Margin Simulator (markup over cost for simplicity & clarity in baking businesses)
+        const margin = num(currentRecipe.marginPercent);
+        el.marginBadge.textContent = `+${margin}% margen`;
+        if (el.profitPercentNote) {
+          el.profitPercentNote.textContent = `(${margin}% sobre tu costo total)`;
+        }
+
+        const suggestedTotal = totalCost * (1 + margin / 100);
+        const suggestedPortion = suggestedTotal / portions;
+        const profitTotal = suggestedTotal - totalCost;
+        const profitPortion = profitTotal / portions;
+
+        el.displaySuggestedPrice.textContent = formatMoney(suggestedTotal);
+        el.displaySuggestedPortion.textContent = formatMoney(suggestedPortion);
+        el.displayProfitTotal.textContent = formatMoney(profitTotal);
+        el.displayProfitPortion.textContent = formatMoney(profitPortion);
+
+        // Current Price Comparator
+        const currentPrice = num(el.currentPriceInput.value);
+        if (el.currentPriceInput.value !== '' && currentPrice > 0) {
+          const diff = currentPrice - totalCost;
+          el.comparatorFeedback.classList.remove('hidden');
+          if (diff < 0) {
+            el.comparatorFeedback.className = 'mt-2 text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-2.5 py-2';
+            el.comparatorFeedback.textContent = `⚠️ Estás perdiendo ${formatMoney(Math.abs(diff))} en cada pedido frente a tu costo real.`;
+          } else if (diff === 0) {
+            el.comparatorFeedback.className = 'mt-2 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-2';
+            el.comparatorFeedback.textContent = '⚖️ Estás en punto de equilibrio: recuperas tus costos pero sin ganancia extra.';
+          } else {
+            const realMargin = totalCost > 0 ? Math.round((diff / totalCost) * 100) : 0;
+            el.comparatorFeedback.className = 'mt-2 text-xs font-semibold text-success bg-success-soft border border-green-200 rounded-lg px-2.5 py-2';
+            el.comparatorFeedback.textContent = `✅ Ganas ${formatMoney(diff)} (${realMargin}% sobre tu costo total).`;
+          }
+        } else {
+          el.comparatorFeedback.classList.add('hidden');
+        }
+
+        // Discount Simulator Comparison
+        const discount = Math.min(100, Math.max(0, num(currentRecipe.discountPercent)));
+        if (discount > 0) {
+          el.discountBadge.classList.remove('hidden');
+          el.discountBadge.textContent = `-${discount}% desc.`;
+          el.discountComparison.classList.remove('hidden');
+
+          const discountAmount = suggestedTotal * (discount / 100);
+          const discountedPrice = suggestedTotal - discountAmount;
+          const newProfit = discountedPrice - totalCost;
+          const newMargin = totalCost > 0 ? (newProfit / totalCost) * 100 : 0;
+
+          el.discOrigPrice.textContent = formatMoney(suggestedTotal);
+          el.discOrigMargin.textContent = `${Math.round(margin)}%`;
+          el.discOrigProfit.textContent = formatMoney(profitTotal);
+
+          el.discNewPrice.textContent = formatMoney(discountedPrice);
+          el.discNewMargin.textContent = `${newMargin.toFixed(1)}%`;
+          el.discNewProfit.textContent = formatMoney(newProfit);
+
+          if (newProfit < 0) {
+            el.discNewProfit.className = 'text-red-600';
+            el.discNewMargin.className = 'text-red-600';
+            el.discountAlert.className = 'text-[11px] font-semibold rounded-lg px-2.5 py-2 text-red-700 bg-red-50 border border-red-200';
+            el.discountAlert.textContent = `⚠️ Con ${discount}% de descuento pierdes ${formatMoney(Math.abs(newProfit))} por pedido.`;
+          } else if (newProfit === 0) {
+            el.discNewProfit.className = 'text-amber-700';
+            el.discNewMargin.className = 'text-amber-700';
+            el.discountAlert.className = 'text-[11px] font-semibold rounded-lg px-2.5 py-2 text-amber-800 bg-amber-50 border border-amber-200';
+            el.discountAlert.textContent = `⚖️ Con ${discount}% de descuento quedas en punto de equilibrio ($0 de ganancia).`;
+          } else {
+            el.discNewProfit.className = 'text-success';
+            el.discNewMargin.className = 'text-success';
+            el.discountAlert.className = 'text-[11px] font-semibold rounded-lg px-2.5 py-2 text-stone-700 bg-amber-50 border border-amber-200/80';
+            el.discountAlert.textContent = `💡 Descuentas ${formatMoney(discountAmount)}. Tu margen baja de ${Math.round(margin)}% a ${newMargin.toFixed(1)}%.`;
+          }
+        } else {
+          el.discountBadge.classList.add('hidden');
+          el.discountComparison.classList.add('hidden');
+        }
+
+        // Update WhatsApp Quote
+        updateWhatsAppQuote(suggestedTotal, suggestedPortion, portions);
+      }
+
+      function updateWhatsAppQuote(suggestedTotal, suggestedPortion, portions) {
+        const client = el.quoteClient.value.trim() || 'Hola';
+        const greeting = el.quoteClient.value.trim() ? `¡Hola ${client}!` : '¡Hola!';
+        const business = el.quoteBusiness.value.trim();
+        const productName = currentRecipe.name.trim() || 'tu pedido';
+        const notes = el.quoteNotes.value.trim();
+
+        const lines = [
+          greeting,
+          `Aquí tienes la cotización para *${productName}* (${portions} porciones):`,
+          ``,
+          `💰 *Precio total:* ${formatMoney(suggestedTotal)}`,
+          `🍰 *Precio por porción:* ${formatMoney(suggestedPortion)}`,
+        ];
+
+        if (notes) {
+          lines.push(``, `📝 *Nota:* ${notes}`);
+        }
+        if (business) {
+          lines.push(``, `Gracias por tu preferencia — *${business}* 💕`);
+        } else {
+          lines.push(``, `¡Quedo atento/a para confirmar tu pedido! 💕`);
+        }
+
+        const message = lines.join('\n');
+        el.quotePreview.textContent = message;
+        el.btnSendWhatsApp.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      }
+
+      // Saved Recipes Modal Rendering
+      function renderSavedList() {
+        el.savedRecipesList.innerHTML = '';
+        if (savedRecipes.length === 0) {
+          el.savedRecipesList.innerHTML = `<p class="text-center text-sm text-stone-400 py-8">No tienes recetas guardadas aún.</p>`;
+          return;
+        }
+
+        savedRecipes.forEach((rec) => {
+          const card = document.createElement('div');
+          card.className = 'flex items-center justify-between gap-3 p-3 rounded-xl bg-cream border border-stone-200/80 hover:border-brand/40 transition';
+          card.innerHTML = `
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-ink truncate">${escapeHtml(rec.name || 'Receta sin nombre')}</p>
+              <p class="text-xs text-stone-500">${escapeHtml(rec.category)} • ${rec.portions} porciones • ${rec.ingredients.length} ing.</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button data-action="load" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-brand text-white hover:bg-brand-dark cursor-pointer">Abrir</button>
+              <button data-action="duplicate" title="Duplicar" class="p-1.5 rounded-lg text-stone-500 hover:text-ink hover:bg-stone-200 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </button>
+              <button data-action="delete" title="Eliminar" class="p-1.5 rounded-lg text-stone-400 hover:text-red-500 hover:bg-red-50 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          `;
+
+          card.querySelector('[data-action="load"]').addEventListener('click', () => {
+            currentRecipe = JSON.parse(JSON.stringify(rec));
+            syncFormFromState();
+            el.savedModal.classList.add('hidden');
+            showToast(`Receta "${rec.name}" cargada`);
+          });
+
+          card.querySelector('[data-action="duplicate"]').addEventListener('click', () => {
+            const copy = JSON.parse(JSON.stringify(rec));
+            copy.id = uid('rec');
+            copy.name = `${rec.name} (Copia)`;
+            savedRecipes.unshift(copy);
+            persistStorage();
+            renderSavedList();
+            showToast('Receta duplicada');
+          });
+
+          card.querySelector('[data-action="delete"]').addEventListener('click', () => {
+            savedRecipes = savedRecipes.filter((r) => r.id !== rec.id);
+            persistStorage();
+            renderSavedList();
+            showToast('Receta eliminada');
+          });
+
+          el.savedRecipesList.appendChild(card);
+        });
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text || '';
+        return div.innerHTML;
+      }
+
+      function createNewRecipe() {
+        currentRecipe = {
+          id: uid('rec'),
+          name: 'Nueva Receta',
+          category: 'Pastel',
+          portions: 12,
+          currency: currentRecipe.currency || 'MXN $',
+          ingredients: [{ id: uid('ing'), name: '', packQty: 1000, packCost: 0, usedQty: 0 }],
+          packaging: [{ id: uid('pkg'), name: 'Caja o empaque', cost: 0 }],
+          laborHours: 1,
+          laborMinutes: 0,
+          laborRate: 100,
+          otherExpenses: 0,
+          marginPercent: 50,
+          currentPrice: '',
+          discountPercent: 0,
+        };
+        syncFormFromState();
+        showToast('Nueva receta en blanco lista');
+      }
+
+      // Bind Global Events
+      el.name.addEventListener('input', (e) => {
+        currentRecipe.name = e.target.value;
+        calculateAll();
+      });
+      el.category.addEventListener('change', (e) => {
+        currentRecipe.category = e.target.value;
+      });
+      el.portions.addEventListener('input', (e) => {
+        currentRecipe.portions = Math.max(1, num(e.target.value) || 1);
+        calculateAll();
+      });
+      el.currency.addEventListener('change', (e) => {
+        currentRecipe.currency = e.target.value;
+        updateCurrencyLabels();
+        renderIngredients();
+        calculateAll();
+      });
+      el.laborHours.addEventListener('input', (e) => {
+        currentRecipe.laborHours = num(e.target.value);
+        calculateAll();
+      });
+      el.laborMinutes.addEventListener('input', (e) => {
+        currentRecipe.laborMinutes = num(e.target.value);
+        calculateAll();
+      });
+      el.laborRate.addEventListener('input', (e) => {
+        currentRecipe.laborRate = num(e.target.value);
+        calculateAll();
+      });
+      el.otherExpenses.addEventListener('input', (e) => {
+        currentRecipe.otherExpenses = num(e.target.value);
+        calculateAll();
+      });
+
+      el.marginSlider.addEventListener('input', (e) => {
+        currentRecipe.marginPercent = num(e.target.value);
+        updatePresetButtons();
+        calculateAll();
+      });
+
+      document.querySelectorAll('.margin-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentRecipe.marginPercent = num(btn.dataset.margin);
+          el.marginSlider.value = currentRecipe.marginPercent;
+          updatePresetButtons();
+          calculateAll();
+        });
+      });
+
+      el.currentPriceInput.addEventListener('input', (e) => {
+        currentRecipe.currentPrice = e.target.value === '' ? '' : num(e.target.value);
+        calculateAll();
+      });
+
+      el.discountInput.addEventListener('input', (e) => {
+        currentRecipe.discountPercent = Math.min(100, Math.max(0, num(e.target.value)));
+        updateDiscountPresets();
+        calculateAll();
+      });
+
+      document.querySelectorAll('.discount-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentRecipe.discountPercent = num(btn.dataset.discount);
+          el.discountInput.value = currentRecipe.discountPercent;
+          updateDiscountPresets();
+          calculateAll();
+        });
+      });
+
+      [el.quoteClient, el.quoteBusiness, el.quoteNotes].forEach((input) => {
+        input.addEventListener('input', calculateAll);
+      });
+
+      el.btnAddIngredient.addEventListener('click', () => {
+        currentRecipe.ingredients.push({ id: uid('ing'), name: '', packQty: 1000, packCost: 0, usedQty: 0 });
+        renderIngredients();
+        calculateAll();
+      });
+
+      el.btnAddPackaging.addEventListener('click', () => {
+        currentRecipe.packaging.push({ id: uid('pkg'), name: '', cost: 0 });
+        renderPackaging();
+        calculateAll();
+      });
+
+      el.btnSaveRecipe.addEventListener('click', () => {
+        const idx = savedRecipes.findIndex((r) => r.id === currentRecipe.id);
+        const snapshot = JSON.parse(JSON.stringify(currentRecipe));
+        if (idx >= 0) {
+          savedRecipes[idx] = snapshot;
+        } else {
+          savedRecipes.unshift(snapshot);
+        }
+        persistStorage();
+        showToast('¡Receta guardada con éxito!');
+      });
+
+      el.btnNewRecipe.addEventListener('click', createNewRecipe);
+      if (el.btnNewRecipeMobile) el.btnNewRecipeMobile.addEventListener('click', createNewRecipe);
+
+      el.btnOpenSaved.addEventListener('click', () => {
+        renderSavedList();
+        el.savedModal.classList.remove('hidden');
+      });
+      el.btnCloseModal.addEventListener('click', () => el.savedModal.classList.add('hidden'));
+      el.modalBackdrop.addEventListener('click', () => el.savedModal.classList.add('hidden'));
+
+      // Recipe Scaler Logic
+      function updateScalerFactor() {
+        const currentPortions = Math.max(1, num(currentRecipe.portions) || 1);
+        const targetPortions = Math.max(1, num(el.scalerTargetInput.value) || 1);
+        const factor = targetPortions / currentPortions;
+        el.scalerFactorBadge.textContent = `×${factor.toFixed(2)}`;
+      }
+
+      function closeScalerModal() {
+        el.scalerModal.classList.add('hidden');
+      }
+
+      el.btnOpenScaler.addEventListener('click', () => {
+        const currentPortions = Math.max(1, num(currentRecipe.portions) || 1);
+        el.scalerCurrentPortions.textContent = currentPortions;
+        el.scalerTargetInput.value = currentPortions * 2;
+        updateScalerFactor();
+        el.scalerModal.classList.remove('hidden');
+      });
+
+      el.scalerTargetInput.addEventListener('input', updateScalerFactor);
+
+      document.querySelectorAll('.scale-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          el.scalerTargetInput.value = num(btn.dataset.scaleTarget);
+          updateScalerFactor();
+        });
+      });
+
+      el.btnApplyScaler.addEventListener('click', () => {
+        const currentPortions = Math.max(1, num(currentRecipe.portions) || 1);
+        const targetPortions = Math.max(1, Math.round(num(el.scalerTargetInput.value) || 1));
+        if (targetPortions === currentPortions) {
+          closeScalerModal();
+          return;
+        }
+        const factor = targetPortions / currentPortions;
+
+        currentRecipe.portions = targetPortions;
+        currentRecipe.ingredients.forEach((ing) => {
+          ing.usedQty = Number((num(ing.usedQty) * factor).toFixed(2));
+        });
+
+        syncFormFromState();
+        closeScalerModal();
+        showToast(`Receta escalada a ${targetPortions} porciones (×${factor.toFixed(2)})`);
+      });
+
+      el.btnCloseScaler.addEventListener('click', closeScalerModal);
+      el.btnCancelScaler.addEventListener('click', closeScalerModal);
+      el.scalerBackdrop.addEventListener('click', closeScalerModal);
+
+      el.btnCopyQuote.addEventListener('click', () => {
+        const text = el.quotePreview.textContent;
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('Cotización copiada al portapapeles');
+        } catch (err) {
+          showToast('No se pudo copiar automáticamente');
+        }
+        document.body.removeChild(temp);
+      });
+
+      // Initialize App
+      loadFromStorage();
+      syncFormFromState();
+    })();
+  </script>
+</body>
+</html>
